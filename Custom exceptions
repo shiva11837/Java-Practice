@@ -1,0 +1,111 @@
+package exceptions;
+class InvalidMarksException extends Exception{
+	public InvalidMarksException(String message) {
+		super(message);
+	}
+}
+class Failexception extends Exception{
+	public Failexception(String message) {
+		super(message);
+	}
+}
+--------------------------------------------------
+package exceptions;
+
+import java.util.Scanner;
+
+class WeakPasswordException extends Exception{
+	WeakPasswordException(String message){
+		super(message);
+	}
+}
+public class Passdemo{
+	static void validatepass(String password) throws WeakPasswordException{
+		if(password.length()<8) {
+			throw new WeakPasswordException("password atleast 4 characters");
+		}
+		System.out.println("password accepted");
+	}
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		System.out.println("enter password");
+		String password = sc.nextLine();
+		try {
+			validatepass(password);
+		}
+		catch(WeakPasswordException e) {
+			System.out.println("error "+e.getMessage());
+		}
+		sc.close();
+	}
+}
+------------------------------------------------------------
+package exceptions;
+class InvalidMarksException extends Exception{
+	public InvalidMarksException(String message) {
+		super(message);
+	}
+}
+class Failexception extends Exception{
+	public Failexception(String message) {
+		super(message);
+	}
+}
+class ResultSystem{
+	int sid;
+	String sname;
+	int s1marks,s2marks,s3marks;
+	public ResultSystem(int sid,String sname,int s1marks,int s2marks,int s3marks){
+		this.sid=sid;
+		this.sname=sname;
+		this.s1marks=s1marks;
+		this.s2marks=s2marks;
+		this.s3marks=s3marks;
+		}
+	public void validatemarks() throws InvalidMarksException{
+		if(s1marks<0||s1marks>100||
+				s2marks<0||s2marks>100||
+				s3marks>100||s3marks<0) {
+			throw new InvalidMarksException("marks should be greater than 0 and less than 100");
+		}
+	}
+	public int caluculation() {
+		return s1marks+s2marks+s3marks;
+	}
+	public void calculatepercentage() {
+		double percentage = (s1marks+s2marks+s3marks)/3.0;
+		System.out.println(" student pecentage is"+percentage);
+	}
+	public void checkresult() throws Failexception{
+		String result = ("pass");
+		if(s1marks<35||s2marks<35||s3marks<35) {
+			throw new Failexception("student failed in or more subject");
+		}
+		System.out.println(result);
+	}
+public void displayresult(){
+	System.out.println("Student id"+sid);
+	System.out.println("Student name"+sname);
+	System.out.println("Student marks"+s1marks+""+s2marks+""+s3marks);
+}
+	//System.out.println(percentage)
+       public static void main(String[] args) {
+      // ResultSystem s = new ResultSystem(101,"ravi",80,45,60);
+       ResultSystem s = new ResultSystem(102,"ram",30,45,60);
+       try {
+    	   s.validatemarks();
+    	   s.checkresult() ;
+    	   System.out.println(s.caluculation());
+       }
+       catch(InvalidMarksException e) {
+    	   System.out.println("error"+e.getMessage());
+    	   }
+       catch(Failexception e) {
+    	   System.out.println("error"+e.getMessage());
+       }
+		s.displayresult();
+		s.calculatepercentage();
+		s.caluculation();
+		//s.checkresult();
+	}
+}
